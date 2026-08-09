@@ -1,179 +1,186 @@
-# NexusAgent — Demo Video Scripts
+# NexusAgent — Presentation Scripts
 
-> **Last updated:** 2026-08-06 · **Deploy:** `c86b118` (manual Aave controls)  
+> **Last updated:** 2026-08-06  
 > **Dashboard:** https://spirited-heart-production-b5c5.up.railway.app  
 > **Monitored wallet:** `0x89f97Cb35236a1d0190FB25B31C5C0fF4107Ec1b`  
 > **Agentic MPC wallet:** `0xc63a364f8bbaa6be263f577762e7c180a68b9fac`
 
-Use these as **read-aloud narration** while screen-recording. Pause markers `[PAUSE]` = 2–3 seconds. `[CLICK]` = mouse action.
+Two formats:
+
+| Format | Time | Goal |
+|--------|------|------|
+| **Live judge panel** | **5 minutes hard limit** | Prove it's live, trustworthy, and differentiated — no MetaMask required |
+| **Demo video (DoraHacks upload)** | **No limit** | Full walkthrough: proof depth + signed-in Aave + chat + multi-chain |
 
 ---
 
-## Script A — 30 seconds (judge elevator)
+# PART 1 — Live judge panel (5 minutes)
 
-**[CLICK] Resilience page**
+**Rules:** Incognito browser. **Do not sign in** unless a judge explicitly asks for a live write. No Borrow in dual-wallet. Rehearse to **4:30** — leave 30s for a judge question or a stutter.
 
-"This is NexusAgent — an autonomous DeFi Guardian on KeeperHub. Every risky transaction is pre-flight simulated before broadcast. If simulation fails, we log it here — zero gas wasted."
+## One-line opener (10s)
 
-**[CLICK] Feed → On-chain proofs filter → open a repay row → RPC verified badge**
+"NexusAgent is an autonomous DeFi Guardian on KeeperHub — it pre-flight simulates every transaction, executes via MCP, and **independently re-verifies Aave on-chain** after every repay. Thirty-five mined proofs, live on Railway."
 
-"When a repay mines, we don't trust the platform's status alone. We independently re-read Aave on-chain via RPC and show a verified badge on the Feed."
+## Minute-by-minute run sheet
 
-**[CLICK] BaseScan link on a repay tx**
+| Time | Screen | Do | Say |
+|------|--------|-----|-----|
+| **0:00–0:40** | Portfolio (no sign-in) | Point at HF, debt, collateral | "Public preview — no wallet needed. Live Aave V3 read on Base Sepolia for our demo wallet. Guardian, PayChain, DCA, and Yield run on agent cron via KeeperHub MCP." |
+| **0:40–1:30** | Feed → **On-chain proofs** ON | Click one **repay** row → **RPC verified** badge → BaseScan | "Thirty-five mined transactions — not simulations. Each repay goes through triggered → simulated → broadcast → mined. We don't trust KeeperHub's status word alone — we RPC-verify Aave debt and HF after execution." |
+| **1:30–2:00** | Feed → **Yield Rotate** tile | Filter → click rotate row | "Three mined Aave-to-Compound rotates. Dual-wallet architecture: agentic MPC signs, monitored wallet owns the position." |
+| **2:00–2:50** | Resilience | Matrix → simulation intercept card → success repay row | "This is the resilience story. Simulation intercept — zero gas. Then real repays as health factor recovered. Multi-candidate Reasoning Harness picks the best action, not a single LLM guess." |
+| **2:50–3:20** | Chat (read-only) | Type: *What is my health factor?* | "Natural language to native tools — live chain read, no calldata in the chat. Signed-in users get payroll, DCA, Guardian registration, and manual Aave supply/repay." |
+| **3:20–3:50** | /tempo | Scroll 4 explorer links | "Multi-chain: four Tempo Moderato attestation txs — public Tempo Explorer links." |
+| **3:50–4:20** | Workflows → Integrations | x402 **Paid call verified** + BaseScan | "We're a KeeperHub marketplace **publisher** — listing `nexus-guardian-hf-read` — plus a paid x402 consumption proof on Base mainnet." |
+| **4:20–4:30** | README or repo (optional tab) | — | "One-twenty-eight harness tests, production smoke on Railway. Happy to dig into harness ontology or dual-wallet design in Q&A." |
 
-"Thirty-five mined proofs on Base Sepolia — Guardian repays, DCA, yield rotates — plus Tempo and mainnet x402. Live on Railway, no localhost demo."
+## If a judge asks for a live write (~30–60s)
+
+Only if time remains and you're signed in with `kh_…` key ready:
+
+1. Portfolio → **Aave Position Controls** → **Supply** → $25 → **Preview** (don't need to confirm on panel unless they insist)
+2. Say: "Preview runs on-chain simulation first. Supply works in dual-wallet via onBehalfOf; borrow needs credit delegation — we block that cleanly."
+
+**Do not live-demo:** Borrow, Withdraw, PayChain scheduling (too many steps).
+
+## Judge Q&A cheat sheet
+
+| Question | Answer |
+|----------|--------|
+| "Is this localhost?" | Live Railway — dashboard + agent URLs in README. |
+| "How do you know repays worked?" | Independent RPC read after execution; `RPC verified` on Feed. |
+| "Dual-wallet?" | MetaMask = monitored position; KeeperHub MPC = signer. Repay/supply use onBehalfOf. Yield cron skips withdraw cross-wallet by design. |
+| "vs other agents?" | [docs/COMPETITIVE_POSITION.md](COMPETITIVE_POSITION.md) — harness + mined proofs + publisher + Tempo. |
+| "LLM safety?" | Simulation intercept + harness ranks candidates + safety floor on HF. |
+
+## Live panel pre-flight (day-of)
+
+```powershell
+# Incognito: https://spirited-heart-production-b5c5.up.railway.app
+# Tabs pre-opened: Portfolio | Feed (on-chain proofs) | Resilience | Chat | /tempo | Workflows
+```
+
+- [ ] Feed shows mined rows (refresh once)  
+- [ ] Resilience Yield Rotate tile > 0  
+- [ ] Chat works without sign-in  
+- [ ] MetaMask + `kh_…` in pocket **only if** judge asks for live write  
 
 ---
 
-## Script B — 3 minutes (no wallet / judge path)
+# PART 2 — Demo video (no time limit)
+
+Record at your pace. Suggested **8–12 minutes** total; add chapters in YouTube/DoraHacks upload.
+
+## Chapter 1 — Hook (0:00–0:45)
+
+**[Resilience → simulation card]**
+
+"Most agent demos trust their execution layer. NexusAgent doesn't. Every risky call is simulated before broadcast — failures log here with zero gas."
+
+**[Feed → repay → RPC verified → BaseScan]**
+
+"When something mines, we independently re-read Aave on-chain. That's the moat."
+
+## Chapter 2 — Public judge path (0:45–3:30)
+
+Follow **Script B** below (Portfolio → Feed → Resilience → Chat read-only). No sign-in.
+
+## Chapter 3 — Architecture & dual-wallet (3:30–5:00)
+
+**[Portfolio dual-wallet context or README diagram]**
+
+"Monitored wallet holds the Aave position. Agentic MPC wallet signs via KeeperHub. Supply and repay use onBehalfOf — they work cross-wallet. Borrow needs credit delegation; withdraw is agentic supply only. We document this honestly."
+
+**[Workflows → dual-wallet banner]**
+
+"PayChain payroll debits the agentic wallet — banner explains the split."
+
+## Chapter 4 — Signed-in Aave controls (5:00–7:00)
+
+**[SIWE → KeeperHub Sync `kh_…`]**
+
+"MCP writes need the org API key, not OAuth alone."
+
+**[Aave Position Controls → Supply $25 → Preview]**
+
+"Preview: HF before/after, agentic USDC balance, on-chain simulation. Confirm submits KeeperHub workflow — approve if needed, then supply."
+
+Optional live confirm if you want a new Feed row on video.
+
+**[Borrow tab — Preview blocked]**
+
+"In dual-wallet, borrow is blocked until credit delegation — clean message, no raw RPC dump. Supply and repay are the demo actions."
+
+## Chapter 5 — Chat & triggers (7:00–8:30)
+
+- *Supply 50 USDC to Aave* → preview → *confirm*  
+- *What are my workflows?*  
+- *Trigger guardian now* → explain hold when HF is healthy  
+- Feed refresh → newest row
+
+## Chapter 6 — Multi-chain & marketplace (8:30–10:00)
+
+- /tempo — 4 proofs  
+- Workflows Integrations — x402 mainnet  
+- Marketplace slug `nexus-guardian-hf-read`
+
+## Chapter 7 — Close (10:00–10:30)
+
+"Thirty-five mined Base Sepolia proofs, Reasoning Harness, independent RPC verification, manual Aave controls, KeeperHub MCP publisher, Tempo + x402. Live on Railway. Repo link in description."
+
+---
+
+## Script B — Public path narration (for video Ch. 2)
 
 | Time | Screen | Narration |
 |------|--------|-----------|
-| 0:00 | Portfolio (no sign-in) | "NexusAgent monitors a live Aave V3 position on Base Sepolia. Judges can open the dashboard without MetaMask — public preview shows real health factor, debt, and collateral for our demo wallet." |
-| 0:20 | Scroll Portfolio — workflows summary | "Below that: active PayChain, DCA, Guardian, and Yield workflows registered through KeeperHub MCP." |
-| 0:35 | Feed — **On-chain proofs** toggle ON | "The Feed defaults to on-chain proofs only — thirty-five mined transactions. Each row links to BaseScan or Tempo Explorer." |
-| 0:50 | Click a Guardian **repay** row | "Guardian repays show the full pipeline: triggered, simulated, broadcast, mined. After execution we RPC-verify Aave state — that's the RPC verified badge." |
-| 1:05 | Click **Yield Rotate** tile filter | "Three mined Aave-to-Compound yield rotations — proof scripts on the agentic MPC wallet, logged to the monitored wallet for Feed visibility." |
-| 1:20 | Resilience — Decision Matrix | "Resilience is our audit story. The matrix buckets holds, partial repays, full repays, and simulation blocks." |
-| 1:35 | Resilience — simulation intercept card | "This row is a reverted simulation — the harness caught a bad repay before broadcast. No gas spent." |
-| 1:50 | Resilience — success repay arc | "Then successful repays as health factor recovered — four BaseScan links in the README." |
-| 2:05 | Chat (read-only, no sign-in) | Type: *What is my health factor?* | "Natural language maps to native tools — here, a live Aave read, no manual calldata." |
-| 2:20 | /tempo page | "Beyond Base Sepolia: four Tempo Moderato attestation transactions with public explorer links." |
-| 2:35 | Workflows — Integrations card | "We published a KeeperHub marketplace listing and proved paid x402 consumption on Base mainnet — one BaseScan link here." |
-| 2:50 | README or repo tab | "One-twenty-six harness tests, production smoke on Railway, full spec in the repo. NexusAgent — autonomous brain, KeeperHub execution rails." |
+| 0:00 | Portfolio (no sign-in) | "NexusAgent monitors a live Aave V3 position on Base Sepolia. Judges can open the dashboard without MetaMask — public preview shows real health factor, debt, and collateral." |
+| 0:20 | Workflows summary on Portfolio | "Active PayChain, DCA, Guardian, and Yield workflows registered through KeeperHub MCP." |
+| 0:35 | Feed — On-chain proofs | "Thirty-five mined transactions. Each row links to BaseScan or Tempo Explorer." |
+| 0:50 | Guardian repay row | "Full pipeline plus RPC verified badge after independent Aave read." |
+| 1:05 | Yield Rotate filter | "Three mined Aave-to-Compound rotates." |
+| 1:20 | Resilience matrix | "Buckets holds, partial repays, full repays, simulation blocks." |
+| 1:35 | Simulation intercept | "Harness caught a bad repay before broadcast — zero gas." |
+| 1:50 | Success arc | "Then repays as HF recovered." |
+| 2:05 | Chat read-only | *What is my health factor?* — "NL to live chain read." |
+| 2:20 | /tempo | "Four Tempo Moderato attestations." |
+| 2:35 | Workflows Integrations | "Marketplace publisher + x402 mainnet proof." |
 
 ---
 
-## Script C — 5 minutes (full demo + signed-in Aave controls)
+## Script A — 30 second elevator (trailer / intro clip)
 
-### Segment 1 — Public judge path (0:00 – 2:00)
-
-Same as Script B, 0:00–2:00. Compress Feed/Resilience if needed.
-
-**Extra line at 1:50 (Portfolio, still no sign-in):**
-
-"Signed-in users get Aave Position Controls — supply, borrow, repay, withdraw — with preview simulation before every submit. I'll show that in segment two."
+**[Resilience]** → "Pre-flight simulation — zero gas on failure."  
+**[Feed RPC verified]** → "Independent Aave RPC verify after every repay."  
+**[BaseScan]** → "Thirty-five mined proofs. Live on Railway."
 
 ---
 
-### Segment 2 — Sign in + KeeperHub Sync (2:00 – 2:30)
+## Chat prompts cheat sheet
 
-**[CLICK] Connect MetaMask — demo monitored wallet**
-
-"For live writes I sign in with Ethereum on Base Sepolia, using the monitored demo wallet so Feed proofs stay aligned."
-
-**[CLICK] KeeperHub Sync — paste `kh_…` key**
-
-"KeeperHub OAuth is not the MCP API key — I paste the org API key in KeeperHub Sync. That unlocks chat writes, manual Aave actions, and PayChain scheduling."
-
-`[PAUSE]`
-
----
-
-### Segment 3 — Manual Aave controls (UI) (2:30 – 3:30)
-
-**[CLICK] Portfolio → Aave Position Controls panel**
-
-"This is new: manual Aave V3 position controls. USDC debits from the agentic MPC wallet — not MetaMask. Supply and repay use onBehalfOf the monitored wallet."
-
-**[CLICK] Dual-wallet info banner (if visible)**
-
-"In dual-wallet mode, borrow may need Aave credit delegation; withdraw pulls from agentic Aave supply only. The UI warns you; preview runs on-chain simulation before you confirm."
-
-**[CLICK] Supply tab → amount 25 → Preview**
-
-"Preview shows health factor before and estimated HF after, agentic USDC balance, and any warnings. Simulation runs now — if it would revert, we block here."
-
-**[CLICK] Confirm & Execute (only if preview is green)**
-
-"If simulation passes, Confirm submits a KeeperHub MCP workflow — approve if needed, then supply. The Feed logs it like Guardian actions."
-
-**Alternative if you don't want a live tx:** Stop at Preview and say: "In production we'd confirm here — same path as Guardian: simulate, then MCP execute, then RPC verify."
-
----
-
-### Segment 4 — Chat Aave + triggers (3:30 – 4:20)
-
-**[CLICK] Chat**
-
-Type: *Supply 50 USDC to Aave*
-
-"The chat tool mirrors the panel — preview first, then I reply confirm."
-
-Type: *confirm*
-
-"Confirm is detected from natural language — same pattern as PayChain overrides — so judges don't depend on the model passing a boolean flag."
-
-Type: *What are my workflows?*
-
-"listWorkflows returns PayChain, DCA, Guardian, Yield, plus platform modules."
-
-**Optional API segment (cutaway or terminal):**
-
-```powershell
-curl -X POST https://nexus-agent-production-7783.up.railway.app/api/trigger/guardian `
-  -H "Authorization: Bearer YOUR_JWT"
-```
-
-"Live guardian trigger — when HF is healthy, expect hold, not a wasted repay. That's by design."
-
----
-
-### Segment 5 — Close (4:20 – 5:00)
-
-**[CLICK] Feed — refresh, newest row**
-
-"Every action lands in Postgres executions_log — chain-aware explorer links, independent verification in aiAnalysis."
-
-**[CLICK] Resilience one more time**
-
-"Simulation intercept plus mined success — that's the NexusAgent story: Reasoning Harness, zero wasted gas, don't trust the platform's word."
-
-**Closing line:**
-
-"Live dashboard on Railway, thirty-five mined proofs, manual Aave controls with preview simulation, KeeperHub MCP execution, and one-twenty-six tests. Thank you."
-
----
-
-## Script D — Live-trigger segment only (~90 seconds)
-
-For B-roll or appendix footage.
-
-| Step | Action | Say |
-|------|--------|-----|
-| 1 | SIWE as demo wallet | "Monitored wallet sign-in keeps Feed scoped to demo proofs." |
-| 2 | `POST /api/trigger/guardian` → 200, likely hold | "Guardian runs every five minutes; manual trigger shows hold when HF is safe." |
-| 3 | Feed → DCA swap row | "DCA live trigger may revert on Sepolia Uniswap — we show the mined DCA proof instead." |
-| 4 | Feed → 3× rotate rows | "Yield cron skips on-chain in dual-wallet mode — these three rotates came from yield:proof." |
-| 5 | Workflows → dual-wallet banner | "PayChain payroll debits the agentic wallet — banner explains the split." |
-
----
-
-## Chat prompts cheat sheet (copy-paste)
-
-**Read-only (no sign-in):**
+**Read-only (panel + video):**
 - What is my health factor?
 - Show my recent transactions
 - What are my Tempo proofs?
 - List my workflows
 
-**Signed-in (needs `kh_…` key):**
-- Supply 50 USDC to Aave → then: confirm
-- Repay 25 USDC on Aave → then: confirm
-- Set up weekly DCA 50 USDC into ETH
+**Signed-in video only (`kh_…`):**
+- Supply 50 USDC to Aave → confirm
+- Repay 25 USDC on Aave → confirm
 - Register guardian monitor
 - Trigger guardian now
 
-**Avoid on live demo unless rehearsed:**
-- Borrow 100 USDC (dual-wallet needs credit delegation)
-- Withdraw (needs agentic Aave supply balance)
+**Avoid live:**
+- Borrow (dual-wallet)
+- Withdraw (unless agentic has supply)
 
 ---
 
 ## Pre-recording checklist
 
 ```powershell
-pnpm --prefix nexus-agent run verify          # expect 126 passed
+pnpm --prefix nexus-agent run verify          # expect 128 passed
 pnpm --prefix nexus-agent run build
 pnpm --prefix nexus-dashboard exec tsc --noEmit
 $env:AGENT_URL="https://nexus-agent-production-7783.up.railway.app"
@@ -182,17 +189,8 @@ pnpm --prefix nexus-agent run smoke:tier2
 pnpm --prefix nexus-agent run smoke:live-triggers
 ```
 
-1. Incognito → Portfolio HF loads without sign-in  
-2. Feed → On-chain proofs → repay + rotate + swap rows  
-3. Resilience → Yield Rotate tile > 0  
-4. Deploy finished on Railway after latest push  
-5. KeeperHub API key ready for signed-in segment  
-6. MetaMask on Base Sepolia with demo monitored wallet  
-
 ---
 
-## DoraHacks form — updated summary blurb
+## DoraHacks summary blurb
 
-**Summary (paste):**
-
-NexusAgent is an autonomous DeFi Guardian on KeeperHub MCP: multi-candidate Reasoning Harness, pre-flight simulation, independent Aave RPC verification after every repay and manual position action, 35 mined Base Sepolia proofs, manual supply/borrow/repay/withdraw via Portfolio UI and chat, plus Tempo Moderato and mainnet x402 marketplace proofs. Live on Railway — no localhost.
+NexusAgent is an autonomous DeFi Guardian on KeeperHub MCP: multi-candidate Reasoning Harness, pre-flight simulation, independent Aave RPC verification, 35 mined Base Sepolia proofs, manual Aave supply/repay via UI and chat, Tempo Moderato + mainnet x402. Live on Railway.

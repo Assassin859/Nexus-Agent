@@ -55,17 +55,24 @@ export default function Sidebar() {
 
   useEffect(() => {
     async function checkKeeperHubStatus() {
-      if (!walletAddress || !authToken) return;
+      if (!walletAddress || !authToken) {
+        setKhServerKey(false);
+        return;
+      }
       try {
         const res = await proxyFetch(`/api/user/settings/${walletAddress}`, {}, authToken);
         if (res.ok) {
           const data = await res.json();
-          if (data.hasKey) setKhServerKey(true);
+          setKhServerKey(Boolean(data.hasKey));
+        } else {
+          setKhServerKey(false);
         }
-      } catch {}
+      } catch {
+        setKhServerKey(false);
+      }
     }
     checkKeeperHubStatus();
-  }, [walletAddress, authToken]);
+  }, [walletAddress, authToken, modalOpen]);
 
   async function handleSIWE() {
     if (signingIn) return;
