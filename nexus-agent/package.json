@@ -21,6 +21,7 @@
     "tempo:proof": "tsx src/scripts/tempo-proof.ts",
     "tempo:backfill-log": "tsx src/scripts/backfill-tempo-proof-log.ts",
     "tempo:backfill-verify": "tsx src/scripts/backfill-tempo-independent-verify.ts",
+    "backfill:verify": "tsx src/scripts/backfill-all-independent-verify.ts",
     "payroll:proof": "tsx src/scripts/payroll-proof.ts",
     "dca:proof": "tsx src/scripts/dca-proof.ts",
     "yield:proof": "tsx src/scripts/yield-proof.ts",

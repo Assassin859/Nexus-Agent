@@ -1,32 +1,29 @@
-# Discord post — KeeperHub upstream PRs (P4)
+# Discord post — KeeperHub upstream PRs (bounty)
 
 Paste into the hackathon Discord / KeeperHub community channel.
 
 ---
 
-**NexusAgent upstream PRs (built while shipping our Guardian + marketplace stack)**
+**NexusAgent — upstream KeeperHub PRs (Agents Onchain build)**
 
-While building [NexusAgent](https://spirited-heart-production-b5c5.up.railway.app) for Agents Onchain, we hit real platform friction and opened four PRs on KeeperHub/keeperhub:
+While shipping [NexusAgent](https://spirited-heart-production-b5c5.up.railway.app) we filed **7 PRs** on [KeeperHub/keeperhub](https://github.com/KeeperHub/keeperhub) for onboarding + MCP friction we hit in production. **6 merged**, **1 open**:
 
-**#1895 — Dev-login recovery + testnet onboarding chips**
-https://github.com/KeeperHub/keeperhub/pull/1895
-Auto-recovers from Drizzle migration drift after `db:push`, surfaces testnet balance chips with pool addresses in Get Started (BUG-01, BUG-05).
+**Merged**
+- **#1896** MCP catalog, aliases, Tempo hold/release, cold-start hints — https://github.com/KeeperHub/keeperhub/pull/1896
+- **#1898** CHAIN_MISMATCH fix + public `/executions/[id]` share links — https://github.com/KeeperHub/keeperhub/pull/1898
+- **#1916** `simulation_unsupported_chain` structured MCP simulate errors — https://github.com/KeeperHub/keeperhub/pull/1916
+- **#1917** Hackathon quickstart (OAuth vs API keys, EVM-only simulate) — https://github.com/KeeperHub/keeperhub/pull/1917
+- **#1918** Auth `apiError` envelope (KEEP-489) — https://github.com/KeeperHub/keeperhub/pull/1918
+- **#1920** Testnet getting-started chips + Testnet-ready badges — https://github.com/KeeperHub/keeperhub/pull/1920
 
-**#1896 — MCP platform gaps**
-https://github.com/KeeperHub/keeperhub/pull/1896
-Deprecated execution-status aliases (BUG-06), MCP tool catalog as discovery source of truth (BUG-10), new tools (`validate_cron`, `list_executions`, Tempo hold/release/cancel), cold-start `Retry-After` hints (BUG-04).
+**Open**
+- **#1915** Pro-required badge on marketplace templates — https://github.com/KeeperHub/keeperhub/pull/1915
 
-**#1897 — Auth error envelopes + hackathon docs**
-https://github.com/KeeperHub/keeperhub/pull/1897
-Structured `apiError()` on auth routes (KEEP-489), Pro-plan badges on gated templates, expanded hackathon quickstart (OAuth vs API keys, rate limits, EVM-only simulate callout).
-
-**#1898 — Chain-slug mismatch + public execution links** ⭐
-https://github.com/KeeperHub/keeperhub/pull/1898
-Fixes `CHAIN_MISMATCH` false-positives on marketplace listings using human-readable chain slugs (BUG-03), and adds **`/executions/[id]` as a public read-only share page** — judges and reviewers can view a workflow execution without org credentials. This was **FRICTION-09** from our build writeup; it directly unblocks verifying our `nexus-guardian-hf-read` marketplace listing and any external demo links.
-
-**Live demo:** https://spirited-heart-production-b5c5.up.railway.app  
+**Agent repo (hackathon BUILD):** https://github.com/Assassin859/Nexus-Agent  
 **Marketplace listing:** `nexus-guardian-hf-read` on app.keeperhub.com
 
-Happy to help review or test any of these on staging.
+Full table + bounty notes: `docs/UPSTREAM_CONTRIBUTIONS.md` in our agent repo.
+
+Happy to help review or test on staging.
 
 ---

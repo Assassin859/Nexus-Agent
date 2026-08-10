@@ -601,6 +601,7 @@ export async function run(userWallet: string, options?: { apiKey?: string }): Pr
             executionId,
             pollStatus: poll.status,
             pollTimedOut: poll.timedOut ?? false,
+            aaveBefore,
             ...(independentVerification ? { independentVerification } : {}),
           },
         })

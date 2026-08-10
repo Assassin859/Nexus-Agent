@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Shield, RefreshCw, AlertTriangle, AlertOctagon, ShieldAlert, Layers } from "lucide-react";
+import { CheckCircle2, Shield, RefreshCw, AlertTriangle, AlertOctagon, ShieldAlert, Layers, ShieldCheck, ShieldX } from "lucide-react";
 import { HF_CRITICAL, HF_WARNING } from "@/lib/guardian-thresholds";
 import {
   BUCKET_LABELS,
@@ -21,6 +21,8 @@ type Props = {
     matrixBucketsAllTime: Record<string, number>;
     successfulExecutionsAllTime: number;
     minedExecutionsAllTime?: number;
+    rpcVerifiedExecutionsAllTime?: number;
+    simulationInterceptAllTime?: number;
   } | null;
   selectedBucket?: MatrixBucket | null;
   onBucketSelect?: (bucket: MatrixBucket | null) => void;
@@ -145,6 +147,9 @@ export default function DecisionMatrixCard({
   onBucketSelect,
 }: Props) {
   const minedCount = stats?.minedExecutionsAllTime ?? items.filter((i) => i.txHash?.startsWith("0x") && (i.txHash?.length ?? 0) === 66).length;
+  const rpcVerifiedCount = stats?.rpcVerifiedExecutionsAllTime;
+  const simInterceptCount =
+    stats?.simulationInterceptAllTime ?? items.filter((i) => i.status === "reverted_simulation").length;
   const decisionsLogged = stats
     ? stats.successfulExecutionsAllTime
     : items.filter((i) => i.status === "success").length;
@@ -252,6 +257,50 @@ export default function DecisionMatrixCard({
                 </div>
                 <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--text)" }}>
                   {loading ? "..." : minedCount}
+                </div>
+              </div>
+            </div>
+            {rpcVerifiedCount != null && (
+              <div
+                style={{
+                  background: "rgba(99, 102, 241, 0.1)",
+                  border: "1px solid rgba(99, 102, 241, 0.25)",
+                  borderRadius: "var(--radius-md)",
+                  padding: "8px 14px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <ShieldCheck size={16} color="#818cf8" />
+                <div>
+                  <div style={{ fontSize: "10px", textTransform: "uppercase", color: "#818cf8", fontWeight: 700 }}>
+                    RPC verified
+                  </div>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--text)" }}>
+                    {loading ? "..." : `${rpcVerifiedCount}/${minedCount}`}
+                  </div>
+                </div>
+              </div>
+            )}
+            <div
+              style={{
+                background: "rgba(244, 63, 94, 0.08)",
+                border: "1px solid rgba(244, 63, 94, 0.22)",
+                borderRadius: "var(--radius-md)",
+                padding: "8px 14px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <ShieldX size={16} color="#fb7185" />
+              <div>
+                <div style={{ fontSize: "10px", textTransform: "uppercase", color: "#fb7185", fontWeight: 700 }}>
+                  Sim intercepts
+                </div>
+                <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--text)" }}>
+                  {loading ? "..." : simInterceptCount}
                 </div>
               </div>
             </div>

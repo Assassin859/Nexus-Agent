@@ -5,7 +5,7 @@
 
 **NexusAgent doesn't trust its execution layer's word — it independently re-checks Aave on-chain state after Guardian repays and manual position actions, and refuses to broadcast anything pre-flight simulation can't prove is safe.**
 
-Live production stack: **multi-candidate Reasoning Harness**, **mined Base Sepolia Guardian repays / DCA / yield rotates** (RPC-verified on Feed), **35 mined txs** on Feed (incl. live mining session Aug 6), **mainnet x402** paid marketplace consumption ([BaseScan](https://basescan.org/tx/0xd15442dc664d157c241d418434111442d8481d8bef9e4dd0233f7c0471591f68)), **4× Tempo Moderato** attestation txs, and a **published** KeeperHub listing (`nexus-guardian-hf-read`).
+Live production stack: **multi-candidate Reasoning Harness**, **37 mined txs** (37/37 RPC verified on Feed), **mainnet x402** paid marketplace consumption ([BaseScan](https://basescan.org/tx/0xd15442dc664d157c241d418434111442d8481d8bef9e4dd0233f7c0471591f68)), **4× Tempo Moderato** attestation txs, and a **published** KeeperHub listing (`nexus-guardian-hf-read`).
 
 ## Live URLs
 
@@ -26,8 +26,8 @@ Open the dashboard **without signing in** — Portfolio, Feed, Resilience, Workf
 **Manual Aave controls (signed-in):** After SIWE + KeeperHub Sync (`kh_…`), use **Aave Position Controls** on Portfolio or chat (*"Supply 50 USDC to Aave"*, *"Repay 25 USDC"*) — preview then confirm. USDC is debited from the **agentic MPC wallet**; supply/repay use `onBehalfOf` the monitored wallet. In **dual-wallet** mode, borrow may require Aave credit delegation; withdraw uses agentic Aave supply only.
 
 1. [Portfolio](https://spirited-heart-production-b5c5.up.railway.app) — live HF, collateral, workflows summary, Aave controls (signed-in)  
-2. [Resilience](https://spirited-heart-production-b5c5.up.railway.app/resilience) — simulation intercept → mined repay arc  
-3. [Feed](https://spirited-heart-production-b5c5.up.railway.app/feed) — defaults to **on-chain proofs** (pinned BaseScan/Tempo links + mined txs only); toggle **All decisions** for full cron log  
+2. [Resilience](https://spirited-heart-production-b5c5.up.railway.app/resilience) — Guardian arc: simulation intercept → mined repay → RPC verify  
+3. [Feed](https://spirited-heart-production-b5c5.up.railway.app/feed) — defaults to **on-chain proofs** (37 mined, RPC badges); toggle **All decisions** for intercepts + holds  
 4. [Workflows](https://spirited-heart-production-b5c5.up.railway.app/workflows) — PayChain, DCA, Guardian, Yield + platform modules  
 5. [/tempo](https://spirited-heart-production-b5c5.up.railway.app/tempo) — 4 attestation txs with Tempo Explorer links  
 6. [Marketplace listing](https://app.keeperhub.com/hub?tab=marketplace) — slug `nexus-guardian-hf-read`  
@@ -73,11 +73,11 @@ pnpm --prefix nexus-agent run smoke:live-triggers
 | Dimension | Typical agent demo | NexusAgent |
 |-----------|-------------------|------------|
 | Deployment | Localhost | **Live Railway** dashboard + agent |
-| On-chain proof | Simulated / one tx | **35 mined txs** (repays + DCA + yield + payroll + Tempo + x402) |
+| On-chain proof | Simulated / one tx | **37 mined txs** · **37/37 RPC verified** |
 | Decision logic | Single LLM answer | **Multi-candidate Reasoning Harness** |
 | Failure handling | Hidden | **Resilience** feed (simulation intercept) |
 | KeeperHub | Consumer only | **Publisher** (`nexus-guardian-hf-read`) + Tempo MCP |
-| Tests | Ad hoc | **126** harness tests + production smoke (`smoke:tier2`, `smoke:live-triggers`) |
+| Tests | Ad hoc | **123** harness tests + production smoke (`smoke:tier2`, `smoke:live-triggers`) |
 
 Full competitor cross-check: [docs/COMPETITIVE_POSITION.md](docs/COMPETITIVE_POSITION.md)
 
@@ -127,7 +127,7 @@ Browser: SIWE sign-in → KeeperHub Sync (`kh_...`) → Chat: *"What is my healt
 ## Verification (judges & developers)
 
 ```bash
-pnpm --prefix nexus-agent run verify              # 126 harness tests (Tier A + optional HTTP)
+pnpm --prefix nexus-agent run verify              # 123 harness tests (Tier A + optional HTTP)
 pnpm --prefix nexus-agent run verify:integration  # integration checks
 pnpm --prefix nexus-agent run smoke:tier2         # production Tier 2 (set AGENT_URL + DASHBOARD_URL)
 pnpm --prefix nexus-agent run smoke:live-triggers # guardian/dca/yield triggers + mined feed
@@ -235,7 +235,8 @@ Dashboard uses **Next.js API proxies** for SIWE/settings (no browser CORS to age
 | [docs/COMPETITIVE_POSITION.md](docs/COMPETITIVE_POSITION.md) | Why us vs. typical submissions |
 | [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md) | 30s / 3min / 5min narration scripts + chat prompts |
 | [submission_runbook.md](submission_runbook.md) | Judge path, verify commands, DoraHacks fields |
-| [docs/DISCORD_UPSTREAM_PRS.md](docs/DISCORD_UPSTREAM_PRS.md) | Paste-ready Discord post for upstream PRs #1895–#1898 |
+| [docs/UPSTREAM_CONTRIBUTIONS.md](docs/UPSTREAM_CONTRIBUTIONS.md) | KeeperHub bounty PRs (#1896–#1920, #1915 open) |
+| [docs/DISCORD_UPSTREAM_PRS.md](docs/DISCORD_UPSTREAM_PRS.md) | Paste-ready Discord post for upstream PRs |
 
 ---
 

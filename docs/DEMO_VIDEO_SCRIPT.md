@@ -137,7 +137,7 @@ Optional live confirm if you want a new Feed row on video.
 |------|--------|-----------|
 | 0:00 | Portfolio (no sign-in) | "NexusAgent monitors a live Aave V3 position on Base Sepolia. Judges can open the dashboard without MetaMask — public preview shows real health factor, debt, and collateral." |
 | 0:20 | Workflows summary on Portfolio | "Active PayChain, DCA, Guardian, and Yield workflows registered through KeeperHub MCP." |
-| 0:35 | Feed — On-chain proofs | "Thirty-five mined transactions. Each row links to BaseScan or Tempo Explorer." |
+| 0:35 | Feed — On-chain proofs | "Thirty-seven mined transactions. Each row links to BaseScan or Tempo Explorer — RPC verified badges on every row." |
 | 0:50 | Guardian repay row | "Full pipeline plus RPC verified badge after independent Aave read." |
 | 1:05 | Yield Rotate filter | "Three mined Aave-to-Compound rotates." |
 | 1:20 | Resilience matrix | "Buckets holds, partial repays, full repays, simulation blocks." |
@@ -193,4 +193,4 @@ pnpm --prefix nexus-agent run smoke:live-triggers
 
 ## DoraHacks summary blurb
 
-NexusAgent is an autonomous DeFi Guardian on KeeperHub MCP: multi-candidate Reasoning Harness, pre-flight simulation, independent Aave RPC verification, 35 mined Base Sepolia proofs, manual Aave supply/repay via UI and chat, Tempo Moderato + mainnet x402. Live on Railway.
+NexusAgent is an autonomous DeFi Guardian on KeeperHub MCP: multi-candidate Reasoning Harness, pre-flight simulation, independent Aave RPC verification, 37 mined Base Sepolia proofs (37/37 RPC verified), manual Aave supply/repay via UI and chat, Tempo Moderato + mainnet x402. Live on Railway.

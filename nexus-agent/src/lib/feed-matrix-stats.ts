@@ -1,6 +1,7 @@
 import { eq, desc, sql, and, isNotNull } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { executionsLog } from "../db/schema.js";
+import { isRpcVerified } from "./independent-verify-utils.js";
 
 export type MatrixBucket = "hold" | "partial" | "full" | "yield" | "blocked" | "other";
 
@@ -121,6 +122,10 @@ export async function getFeedMatrixStats(walletAddress: string) {
   const successfulExecutions = allRows.filter((r) => r.status === "success").length;
   const recentSuccessful = recentRows.filter((r) => r.status === "success").length;
   const minedExecutionsAllTime = allRows.filter((r) => isValidExecutionTxHash(r.txHash)).length;
+  const rpcVerifiedExecutionsAllTime = allRows.filter(
+    (r) => isValidExecutionTxHash(r.txHash) && isRpcVerified(r.aiAnalysis),
+  ).length;
+  const simulationInterceptAllTime = allRows.filter((r) => r.status === "reverted_simulation").length;
 
   return {
     wallet,
@@ -137,6 +142,8 @@ export async function getFeedMatrixStats(walletAddress: string) {
     successfulExecutionsAllTime: successfulExecutions,
     successfulExecutionsRecent200: recentSuccessful,
     minedExecutionsAllTime,
+    rpcVerifiedExecutionsAllTime,
+    simulationInterceptAllTime,
   };
 }
 

@@ -14,6 +14,7 @@ import DemoModeBanner from "@/components/DemoModeBanner";
 import PersonalWalletBanner from "@/components/PersonalWalletBanner";
 import StaleDemoSessionBanner from "@/components/StaleDemoSessionBanner";
 import AavePositionPanel from "@/components/AavePositionPanel";
+import JudgeQuickLinks from "@/components/JudgeQuickLinks";
 import { HF_CRITICAL, HF_WARNING, NETWORK_LABEL } from "@/lib/guardian-thresholds";
 
 type PortfolioData = {
@@ -132,6 +133,8 @@ export default function PortfolioPage() {
       <DemoModeBanner />
       <PersonalWalletBanner />
       <StaleDemoSessionBanner />
+
+      <JudgeQuickLinks />
 
       {/* Auth & Offline Hint Banners */}
       {data?._unauthorized && (

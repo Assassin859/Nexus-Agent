@@ -20,6 +20,7 @@ import { getCompoundUsdcSupplyAPY } from "../lib/compound.js";
 import { resolveKeeperHubApiKey } from "../lib/user-context.js";
 import { childLogger } from "../lib/logger.js";
 import { shouldAlert } from "../lib/alert-throttle.js";
+import { verifyEvmTxReceipt } from "../lib/independent-evm-verify.js";
 import { getProvider } from "../lib/rpc.js";
 import { Contract } from "ethers";
 import { eq, and, lt } from "drizzle-orm";
@@ -294,12 +295,23 @@ export async function run(userWallet: string, options?: { apiKey?: string }): Pr
         : "reverted_chain";
       txHash = poll.txHash;
 
+      let independentVerification = null;
+      if (finalStatus === "success" && poll.txHash) {
+        independentVerification = await verifyEvmTxReceipt(poll.txHash);
+      }
+
       await db.update(executionsLog)
         .set({
           status: finalStatus,
           txHash: poll.txHash,
           reason: decision.userExplanation,
-          aiAnalysis: { ...decision.analysis, workflowId, executionId: executionIdForLog, pollStatus: poll.status },
+          aiAnalysis: {
+            ...decision.analysis,
+            workflowId,
+            executionId: executionIdForLog,
+            pollStatus: poll.status,
+            ...(independentVerification ? { independentVerification } : {}),
+          },
         })
         .where(eq(executionsLog.id, pendingRow.id));
     }

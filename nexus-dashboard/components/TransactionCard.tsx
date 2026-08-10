@@ -7,6 +7,7 @@ import ExecutionPipeline from "@/components/ExecutionPipeline";
 import { getExecutionDisplay, hasMinedTx } from "@/lib/execution-pipeline";
 import { getTxExplorerUrl } from "@/lib/tx-explorer";
 import { isKeeperHubWorkflowId } from "@/lib/keeperhub-links";
+import { getIndependentVerification, rpcVerificationLabel } from "@/lib/independent-verify";
 
 export type TransactionStatus = "success" | "reverted_simulation" | "reverted_chain" | "pending" | "simulated_stub" | "delayed";
 
@@ -43,12 +44,12 @@ export default function TransactionCard({
   const khWorkflowId: string | null =
     typeof rawWfId === "string" && isKeeperHubWorkflowId(rawWfId) ? rawWfId : null;
 
-  const indepVerify = aiAnalysis?.independentVerification as
-    | { verified?: boolean; discrepancy?: string }
-    | undefined;
+  const indepVerify = getIndependentVerification(aiAnalysis);
+  const minedOnChain = hasMinedTx(txHash) && status === "success";
   const rpcVerifiedBadge =
     indepVerify?.verified === true ? (
       <span
+        title={rpcVerificationLabel(aiAnalysis)}
         style={{
           fontSize: 10,
           fontWeight: 700,
@@ -60,7 +61,7 @@ export default function TransactionCard({
           textTransform: "uppercase",
         }}
       >
-        RPC verified
+        {rpcVerificationLabel(aiAnalysis)}
       </span>
     ) : indepVerify?.verified === false ? (
       <span
@@ -77,6 +78,21 @@ export default function TransactionCard({
         }}
       >
         Verification mismatch
+      </span>
+    ) : minedOnChain ? (
+      <span
+        style={{
+          fontSize: 10,
+          fontWeight: 700,
+          padding: "2px 8px",
+          borderRadius: 4,
+          background: "rgba(148,163,184,0.12)",
+          color: "#94a3b8",
+          border: "1px solid rgba(148,163,184,0.25)",
+          textTransform: "uppercase",
+        }}
+      >
+        Pending RPC verify
       </span>
     ) : null;
 

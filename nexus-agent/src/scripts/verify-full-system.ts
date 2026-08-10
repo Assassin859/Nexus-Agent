@@ -19,6 +19,7 @@ import {
 } from "../lib/independent-aave-verify.js";
 import { evaluateTempoReceipt } from "../lib/independent-tempo-verify.js";
 import { evaluatePayrollTransfer } from "../lib/independent-payroll-verify.js";
+import { evaluateEvmReceipt } from "../lib/independent-evm-verify.js";
 import { getDecisionBucketFromRow, parseMatrixBucketParam, isValidExecutionTxHash, parseMinedFeedParam } from "../lib/feed-matrix-stats.js";
 import { buildWorkflowGraph } from "../lib/workflow-graph.js";
 import { isPendingLockConflict } from "../lib/pending-lock.js";
@@ -383,6 +384,12 @@ async function main() {
   assert(tempoReceiptFail.verified === false, "Tempo verify — reverted receipt fails");
   const tempoReceiptMissing = evaluateTempoReceipt(null);
   assert(tempoReceiptMissing.verified === false, "Tempo verify — missing receipt fails");
+
+  const evmReceiptOk = evaluateEvmReceipt({ status: 1, blockNumber: 123 });
+  assert(evmReceiptOk.verified === true, "EVM verify — mined receipt passes");
+  assert(evmReceiptOk.blockNumber === 123, "EVM verify — block number preserved");
+  const evmReceiptFail = evaluateEvmReceipt({ status: 0 });
+  assert(evmReceiptFail.verified === false, "EVM verify — reverted receipt fails");
 
   const payrollOk = evaluatePayrollTransfer(
     [{ from: "0xabc", to: "0xdef", value: 10_000n }],

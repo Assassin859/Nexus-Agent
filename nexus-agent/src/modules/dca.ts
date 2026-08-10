@@ -13,6 +13,7 @@ import { getAgenticWallet, getWalletContext } from "../lib/agentic-wallet.js";
 import { getEthPriceUSD } from "../lib/price-feed.js";
 import { resolveKeeperHubApiKey } from "../lib/user-context.js";
 import { childLogger } from "../lib/logger.js";
+import { verifyEvmTxReceipt } from "../lib/independent-evm-verify.js";
 import { eq, and, lt } from "drizzle-orm";
 import { formatEther } from "ethers";
 
@@ -234,12 +235,23 @@ export async function run(userWallet: string, options?: { apiKey?: string }): Pr
         : poll.status === "mined" ? "success"
         : "reverted_chain";
 
+      let independentVerification = null;
+      if (finalStatus === "success" && poll.txHash) {
+        independentVerification = await verifyEvmTxReceipt(poll.txHash);
+      }
+
       await db.update(executionsLog)
         .set({
           status: finalStatus,
           txHash: poll.txHash,
           reason: `DCA: ${workflow.amount} USDC → ETH via Uniswap V3. ${decision.userExplanation}`,
-          aiAnalysis: { ...decision.analysis, workflowId, executionId, pollStatus: poll.status },
+          aiAnalysis: {
+            ...decision.analysis,
+            workflowId,
+            executionId,
+            pollStatus: poll.status,
+            ...(independentVerification ? { independentVerification } : {}),
+          },
         })
         .where(eq(executionsLog.id, pendingRow.id));
     }

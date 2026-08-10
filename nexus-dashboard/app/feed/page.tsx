@@ -35,6 +35,8 @@ type FeedStats = {
   matrixBucketsAllTime: Record<string, number>;
   successfulExecutionsAllTime: number;
   minedExecutionsAllTime: number;
+  rpcVerifiedExecutionsAllTime?: number;
+  simulationInterceptAllTime?: number;
 };
 
 function feedUrl(wallet: string, feedView: FeedView, bucket: MatrixBucket | null): string {
@@ -104,6 +106,8 @@ export default function FeedPage() {
           matrixBucketsAllTime: statsData.matrixBucketsAllTime ?? {},
           successfulExecutionsAllTime: statsData.successfulExecutionsAllTime ?? 0,
           minedExecutionsAllTime: statsData.minedExecutionsAllTime ?? 0,
+          rpcVerifiedExecutionsAllTime: statsData.rpcVerifiedExecutionsAllTime ?? 0,
+          simulationInterceptAllTime: statsData.simulationInterceptAllTime ?? 0,
         });
       } else {
         setFeedStats(null);
@@ -129,7 +133,9 @@ export default function FeedPage() {
     <div className="animate-in" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       <div className="page-header">
         <h1 className="page-title">Live Execution Feed</h1>
-        <p className="page-subtitle">Real-time audit log of autonomous transactions managed by KeeperHub MCP</p>
+        <p className="page-subtitle">
+          Mined on-chain proofs with independent RPC verification · toggle All decisions for simulation intercepts and holds
+        </p>
         <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
           {(["onchain", "all"] as const).map((view) => (
             <button
@@ -176,6 +182,24 @@ export default function FeedPage() {
       />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        {!showingOnChainOnly && !selectedBucket && !loading && feedStats && (feedStats.simulationInterceptAllTime ?? 0) > 0 && (
+          <div
+            className="card"
+            style={{
+              padding: "10px 14px",
+              fontSize: 12,
+              color: "var(--text-muted)",
+              borderLeft: "3px solid #fb7185",
+            }}
+          >
+            <strong style={{ color: "var(--text)" }}>{feedStats.simulationInterceptAllTime}</strong>
+            {" "}pre-flight simulation intercept(s) all-time (0 gas) · see{" "}
+            <a href="/resilience" style={{ color: "#818cf8", fontWeight: 700, textDecoration: "none" }}>
+              Resilience arc
+            </a>
+          </div>
+        )}
+
         {showingOnChainOnly && !loading && (
           <div
             className="card"
@@ -189,6 +213,15 @@ export default function FeedPage() {
             Showing <strong style={{ color: "var(--text)" }}>mined on-chain executions only</strong>
             {" · "}
             {feed.length} proof{feed.length === 1 ? "" : "s"}
+            {feedStats && feedStats.minedExecutionsAllTime > 0 && (
+              <>
+                {" · "}
+                <strong style={{ color: "#34d399" }}>
+                  {feedStats.rpcVerifiedExecutionsAllTime ?? 0}/{feedStats.minedExecutionsAllTime}
+                </strong>
+                {" RPC verified (all-time)"}
+              </>
+            )}
           </div>
         )}
 

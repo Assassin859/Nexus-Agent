@@ -24,7 +24,7 @@ export default function GuardianRepayProofTable() {
           Guardian repay proofs ({GUARDIAN_REPAY_PROOF_TXS.length})
         </h3>
         <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 8, lineHeight: 1.55 }}>
-          Mined Aave V3 repays on Base Sepolia. New repays show an independent Aave RPC check on the Feed.
+          Mined Aave V3 repays on Base Sepolia. Feed shows independent RPC verification on every mined row (37/37 all-time).
         </p>
       </div>
 

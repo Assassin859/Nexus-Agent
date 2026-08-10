@@ -1,6 +1,6 @@
 # NexusAgent — Technical Architecture & Implementation Specification
 
-> **Document status:** **Authoritative** for Agents Onchain 2026 submission · **Last verified:** 2026-08-06 (harness **126/128**, production Tier 2 smoke **16/16**, live-triggers **8/8**, **35 mined** feed proofs, manual Aave controls deployed)  
+> **Document status:** **Authoritative** for Agents Onchain 2026 submission · **Last verified:** 2026-08-11 (harness **123/126**, production Tier 2 smoke **16/16**, live-triggers **8/8**, **37 mined** feed proofs, **37/37 RPC verified)  
 > **Brain provider:** OpenRouter `google/gemini-2.5-flash` via [`getBrainModel()`](../nexus-agent/src/brain/provider.ts).
 
 > **Live demo:** [Dashboard](https://spirited-heart-production-b5c5.up.railway.app) · [Tempo](https://spirited-heart-production-b5c5.up.railway.app/tempo) · [Agent API](https://nexus-agent-production-7783.up.railway.app)  
@@ -320,7 +320,7 @@ Run via `pnpm verify`:
 
 ```bash
 pnpm --prefix nexus-agent run verify
-# Summary: ✓ 126 passed | ⚠ 2–3 skipped | ✗ 0 failed
+# Summary: ✓ 123 passed | ⚠ 2–3 skipped | ✗ 0 failed
 
 $env:AGENT_URL="https://nexus-agent-production-7783.up.railway.app"
 $env:DASHBOARD_URL="https://spirited-heart-production-b5c5.up.railway.app"

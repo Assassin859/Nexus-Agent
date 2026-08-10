@@ -11,6 +11,7 @@ import StaleDemoSessionBanner from "@/components/StaleDemoSessionBanner";
 
 import DecisionMatrixCard, { ExecutionLogItem } from "@/components/DecisionMatrixCard";
 import GuardianRepayProofTable from "@/components/GuardianRepayProofTable";
+import ResilienceProofArc from "@/components/ResilienceProofArc";
 import Pagination from "@/components/Pagination";
 import { usePagination } from "@/hooks/usePagination";
 import { BUCKET_LABELS, type MatrixBucket } from "@/lib/decision-matrix";
@@ -83,51 +84,69 @@ export default function ResiliencePage() {
   const { walletAddress: wallet, authToken } = useWallet();
   const [scenarios, setScenarios] = useState(INITIAL_SCENARIOS);
   const [feed, setFeed] = useState<LogItem[]>([]);
+  const [arcFeed, setArcFeed] = useState<LogItem[]>([]);
   const [feedStats, setFeedStats] = useState<{
     totalRows: number;
     feedLimit: number;
     matrixBucketsAllTime: Record<string, number>;
     successfulExecutionsAllTime: number;
     minedExecutionsAllTime: number;
+    rpcVerifiedExecutionsAllTime?: number;
+    simulationInterceptAllTime?: number;
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [selectedBucket, setSelectedBucket] = useState<MatrixBucket | null>(null);
+  const [simBlocksOnly, setSimBlocksOnly] = useState(false);
+
+  const displayFeed = simBlocksOnly
+    ? feed.filter((i) => i.status === "reverted_simulation")
+    : feed;
 
   const { page, setPage, totalPages, pagedItems, total, showPagination } = usePagination(
-    feed,
+    displayFeed,
     PAGE_SIZE,
-    [wallet, selectedBucket],
+    [wallet, selectedBucket, simBlocksOnly],
   );
 
   const loadResilience = useCallback(async () => {
     try {
-      const [feedRes, statsRes] = await Promise.all([
+      const [feedRes, arcRes, statsRes] = await Promise.all([
         proxyFetch(feedUrl(wallet, selectedBucket), {}, authToken),
+        proxyFetch(feedUrl(wallet, null), {}, authToken),
         proxyFetch(`/api/feed/${wallet}/stats`, {}, authToken),
       ]);
       const data = await feedRes.json();
       if (feedRes.status === 401) {
         setAuthError("Sign in with Ethereum to view resilience logs.");
         setFeed([]);
+        setArcFeed([]);
         setFeedStats(null);
         return;
       }
       if (feedRes.status === 403) {
         setAuthError("Forbidden — signed-in wallet does not match this feed.");
         setFeed([]);
+        setArcFeed([]);
         setFeedStats(null);
         return;
       }
       if (!feedRes.ok) {
         setAuthError(data.error || `Resilience feed unavailable (${feedRes.status})`);
         setFeed([]);
+        setArcFeed([]);
         setFeedStats(null);
         return;
       }
       setAuthError(null);
       const rows = parseFeedResponse<LogItem>(data);
       setFeed(rows);
+      if (arcRes.ok) {
+        const arcData = await arcRes.json();
+        setArcFeed(parseFeedResponse<LogItem>(arcData));
+      } else {
+        setArcFeed(rows);
+      }
 
       if (statsRes.ok) {
         const statsData = await statsRes.json();
@@ -137,6 +156,8 @@ export default function ResiliencePage() {
             matrixBucketsAllTime: statsData.matrixBucketsAllTime ?? {},
             successfulExecutionsAllTime: statsData.successfulExecutionsAllTime ?? 0,
             minedExecutionsAllTime: statsData.minedExecutionsAllTime ?? 0,
+            rpcVerifiedExecutionsAllTime: statsData.rpcVerifiedExecutionsAllTime ?? 0,
+            simulationInterceptAllTime: statsData.simulationInterceptAllTime ?? 0,
           });
       } else {
         setFeedStats(null);
@@ -192,7 +213,27 @@ export default function ResiliencePage() {
     <div className="animate-in" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       <div className="page-header">
         <h1 className="page-title">Resilience &amp; Simulation Log</h1>
-        <p className="page-subtitle">Every action is simulated prior to broadcast. Zero gas wasted on reverts.</p>
+        <p className="page-subtitle">
+          Pre-flight simulation intercepts unsafe txs (0 gas) · mined successes on Base Sepolia · independent RPC verification on Feed.
+        </p>
+        <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => setSimBlocksOnly((v) => !v)}
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              padding: "8px 14px",
+              borderRadius: "var(--radius-md)",
+              border: simBlocksOnly ? "1px solid rgba(244, 63, 94, 0.5)" : "1px solid var(--border)",
+              background: simBlocksOnly ? "rgba(244, 63, 94, 0.12)" : "var(--card-bg)",
+              color: simBlocksOnly ? "#fb7185" : "var(--text-muted)",
+              cursor: "pointer",
+            }}
+          >
+            {simBlocksOnly ? "Showing simulation blocks only" : "Filter: simulation blocks"}
+          </button>
+        </div>
       </div>
 
       <DemoModeBanner />
@@ -204,6 +245,14 @@ export default function ResiliencePage() {
           {authError}
         </div>
       )}
+
+      <ResilienceProofArc
+        items={arcFeed}
+        loading={loading}
+        simulationInterceptAllTime={feedStats?.simulationInterceptAllTime}
+        rpcVerifiedAllTime={feedStats?.rpcVerifiedExecutionsAllTime}
+        minedAllTime={feedStats?.minedExecutionsAllTime}
+      />
 
       {/* AI Decision Matrix Component */}
       <DecisionMatrixCard
@@ -283,11 +332,13 @@ export default function ResiliencePage() {
           <div className="card" style={{ color: "var(--text-muted)", textAlign: "center", padding: 24 }}>
             Loading execution log...
           </div>
-        ) : feed.length === 0 ? (
+        ) : displayFeed.length === 0 ? (
           <div className="card" style={{ color: "var(--text-muted)", textAlign: "center", padding: 24 }}>
-            {selectedBucket
-              ? `No ${BUCKET_LABELS[selectedBucket]} executions found.`
-              : "No execution logs yet."}
+            {simBlocksOnly
+              ? "No simulation intercepts in the current feed window."
+              : selectedBucket
+                ? `No ${BUCKET_LABELS[selectedBucket]} executions found.`
+                : "No execution logs yet."}
           </div>
         ) : (
           <>
